@@ -1,0 +1,17 @@
+# Normalize text files across operating systems.
+* text=auto eol=lf
+
+# Windows command files require CRLF line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Common binary formats must not be modified by Git.
+*.gif binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.png binary
+*.webp binary
+*.woff binary
+*.woff2 binary

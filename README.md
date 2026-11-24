@@ -86,8 +86,10 @@ General instructions on how to Develop for the project should be stated with a l
 
 ## License
 
-Example:
-This project is licensed under the Creative Commons Zero v1.0 Universal License - see the [LICENSE](LICENSE) file for details
+This project's software is licensed under the
+[European Union Public Licence 1.2](LICENSE).
+Files derived from the repository template may use another license identified
+by their SPDX headers.
 
 ---
 

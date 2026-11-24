@@ -1,11 +1,6 @@
 # SPDX-FileCopyrightText: 2025 The Open Source Project Template Authors
 #
 # SPDX-License-Identifier: CC0-1.0
+
+# Require contributors to use one of the structured issue forms.
 blank_issues_enabled: false
-contact_links:
-  - name: Community Discussions
-    url: https://community.dataportal.se/
-    about: For general community discussions about Open Source, Data and more.
-    #  - name: Security Reports
-    #url: todo, add when okd
-    #about: Please read about our security policy here.

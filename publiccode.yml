@@ -1,0 +1,38 @@
+# Replace the example values in this file when creating a project from the template.
+# Specification: https://yml.publiccode.tools/
+publiccodeYmlVersion: "0.7.0"
+
+name: Project name
+url: https://example.com/organisation/project.git
+softwareType: standalone/web
+platforms:
+  - web
+
+developmentStatus: development
+
+description:
+  sv:
+    shortDescription: Beskriv kort vilket problem programvaran löser
+    longDescription: |-
+      Beskriv programvarans syfte, målgrupp och viktigaste användningsområden.
+      Förklara vilket problem som löses och hur andra organisationer kan använda
+      eller återanvända programvaran. Beskrivningen ska vara minst 150 tecken.
+    features:
+      - Beskriv en central funktion
+      - Beskriv ytterligare en central funktion
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Kopparstaden AB
+
+
+maintenance:
+  type: internal
+  contacts:
+    # Replace with the person responsible for technical maintenance.
+    - name: Project maintainer
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - sv
