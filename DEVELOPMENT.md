@@ -54,6 +54,49 @@ or personal data.
 The `.gitignore` file reduces accidental commits but does not replace secret
 scanning or review.
 
+## Security by design and by default
+
+Security must be considered throughout design, implementation, review,
+deployment and maintenance. A new installation must be secure without requiring
+users or operators to discover and change unsafe defaults.
+
+Projects must:
+
+- deny access by default and grant only explicitly required permissions,
+- apply least privilege to users, services, automation and credentials,
+- avoid default passwords and disable unnecessary interfaces and debug modes,
+- validate untrusted input and safely encode output,
+- protect sensitive data in transit and at rest according to its risk,
+- avoid exposing secrets or sensitive data in logs, errors and telemetry,
+- fail safely when configuration or dependencies are missing or unavailable,
+- document security-sensitive assumptions, permissions and trust boundaries,
+- provide timely security updates for supported versions.
+
+Changes affecting authentication, authorization, sensitive data, external
+interfaces or trust boundaries must include an appropriate threat assessment.
+
+## Data protection by design and by default
+
+Projects must minimise the collection, use, storage and disclosure of personal
+data. The default configuration must process only the personal data required
+for the service's documented purpose.
+
+When personal data is processed, projects must:
+
+- document the purpose, legal basis and responsible organisation,
+- collect only the data needed for that purpose,
+- limit access according to least privilege,
+- define retention and deletion rules,
+- avoid personal data in logs, analytics and test fixtures,
+- avoid production data in development and testing unless explicitly approved
+  and appropriately protected,
+- document processors, integrations and external recipients,
+- support correction, export and deletion where required,
+- assess whether a data protection impact assessment is required.
+
+Security and data protection decisions that affect users or operators must be
+documented with the related change.
+
 ## Make changes
 
 Create a focused branch from the default branch. Keep changes limited to one

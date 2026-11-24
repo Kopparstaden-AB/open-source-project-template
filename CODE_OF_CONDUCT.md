@@ -1,5 +1,6 @@
 <!--
 SPDX-FileCopyrightText: Contributor Covenant
+SPDX-FileCopyrightText: 2026 Kopparstaden AB
 
 SPDX-License-Identifier: CC-BY-4.0
 -->
@@ -17,6 +18,30 @@ identity and orientation.
 
 We pledge to act and interact in ways that contribute to an open, welcoming,
 diverse, inclusive, and healthy community.
+
+## Kopparstaden's vision and values
+
+Our vision, **Alla vill bo hos oss** (Everyone wants to live with us), gives us
+a shared direction. Our customer promise, **Plats för livet** (A place for
+life), and our employee promise, **Vi tillsammans gör skillnad** (Together, we
+make a difference), guide how we collaborate, make decisions and meet the
+world around us.
+
+We want our conduct to be experienced as:
+
+- **Warm — Varma:** We greet others, communicate respectfully and listen to the
+  actual need. We give constructive feedback, help others participate and
+  create the conditions needed to do good work.
+- **Strong — Starka:** We take responsibility towards users, colleagues and
+  collaborators. We raise concerns, act on problems and speak with each other,
+  not about each other.
+- **Wise — Kloka:** We use time, materials, data and other shared resources with
+  care. We make informed decisions, explain our reasoning and improve our
+  processes together, with consideration for security, privacy, accessibility
+  and long-term maintainability.
+
+These values complement the standards below and apply to all project spaces and
+interactions.
 
 ## Our Standards
 

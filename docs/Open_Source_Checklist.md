@@ -77,6 +77,16 @@ This section is based on guidance from the [Open Source Security Foundation](htt
 - Must prevent secrets, credentials and personal data from being committed.
 - Should use signed commits or signed release artifacts where the platform and workflow support them.
 
+### Security and data protection by default
+
+- Must use secure defaults and least privilege for users, services and automation.
+- Must document authentication, authorization, external interfaces and trust boundaries.
+- Must perform an appropriate threat assessment for security-sensitive changes.
+- Must minimise personal data and document its purpose, legal basis, access and retention.
+- Must not use production personal data in development or testing without explicit approval and appropriate protection.
+- Must assess whether processing requires a data protection impact assessment.
+- Should verify that logs, analytics, telemetry and test fixtures do not expose unnecessary personal data.
+
 ### Contributions
 
 - Must review contributions before merging.
