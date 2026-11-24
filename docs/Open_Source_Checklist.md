@@ -104,7 +104,11 @@ This section is based on guidance from the [Open Source Security Foundation](htt
 ### Security policy
 
 - Must include `SECURITY.md` with a private reporting channel and a description of the handling process.
+- Must use a monitored security mailbox following [RFC 2142](https://www.rfc-editor.org/rfc/rfc2142).
 - Must not ask reporters to disclose an unresolved vulnerability in a public issue.
+- Public web services must publish [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) `security.txt` metadata at `/.well-known/security.txt` over HTTPS.
+- Must keep the `security.txt` `Expires` field in the future and verify that the file is externally reachable.
+- Should set the expiration less than one year ahead and automate renewal reminders or validation.
 
 ## Recommended tools and guidance
 

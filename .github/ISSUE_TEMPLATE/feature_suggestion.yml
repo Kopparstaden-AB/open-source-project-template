@@ -13,7 +13,7 @@ body:
     id: contact
     attributes:
       label: Contact Details (Optional)
-      description: How can we get in touch with you if we need more info?
+      description: How can we get in touch with you if we need more info? Do not include sensitive or private information. This field will be public.
       placeholder: ex. email@example.com
     validations:
       required: false

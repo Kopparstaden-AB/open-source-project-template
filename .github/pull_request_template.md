@@ -8,6 +8,8 @@ Fixes #(issue)
 
 ## Checklist
 
-- [x] Changes are limited to a single goal (avoid scope creep)
-- [x] I confirm that I have read any Contribution and Development guidelines (CONTRIBUTING and DEVELOPMENT) and are following their suggestions.
-- [ ] I confirm that I wrote and/or have the right to submit the contents of my Pull Request, by agreeing to the _Developer Certificate of Origin_, (adding a 'sign-off' to my commits).
+- [ ] Changes are limited to a single goal and avoid unrelated work.
+- [ ] I have read and followed `CONTRIBUTING.md` and `DEVELOPMENT.md`.
+- [ ] I have tested the change and documented the checks I ran.
+- [ ] I have updated relevant documentation and the changelog.
+- [ ] I have the right to submit this work and have added a DCO sign-off to my commits.

@@ -63,7 +63,8 @@ To contribute code, documentation, or other improvements:
 
 ## Issues and Pull Request Feedback
 
-Project maintainers aim to review and respond to issues within [INSERT_DAYS] business days.
+Project maintainers aim to acknowledge issues and pull requests within ten
+business days.
 
 The quality of information in your issue or pull request affects the speed of feedback.
 
@@ -132,10 +133,10 @@ English is the primary language, with translations on a best-effort basis.
 
 ## FOSS Standards
 
-We follow these standards and best practices:
+We use or work towards the following standards and best practices:
 
 - [REUSE License specification](https://reuse.software/)
-  - Ensures clear and standardized license compliance across the project.
+  - Provides a target for standardized license compliance when automation is available.
 
 - [Conventional Commits format](https://www.conventionalcommits.org/en/v1.1.0/)
   - Provides a clear and structured project history through standardized commit messages.
@@ -150,13 +151,13 @@ We follow these standards and best practices:
   - Establishes a social contract for respectful and inclusive collaboration.
 
 - [OpenSSF Scorecard](https://scorecard.dev/)
-  - Helps assess and improve the security health of our project.
+  - Can assess and improve project security when the required workflow is enabled.
 
 - [PublicCode.yml](https://yml.publiccode.tools/index.html)
   - Facilitates easy metadata indexing for better discoverability of our project.
 
 - [Standard for Public Code](https://standard.publiccode.net/)
-  - Ensures our project meets criteria for public code quality and sustainability.
+  - Guides improvements in public code quality and sustainability.
 
 Please familiarize yourself with these guidelines and help us maintain these standards in your contributions.
 

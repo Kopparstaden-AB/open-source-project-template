@@ -1,0 +1,146 @@
+<!--
+SPDX-FileCopyrightText: 2025 The Open Source Project Template Authors
+
+SPDX-License-Identifier: CC0-1.0
+-->
+
+# Development guide
+
+This guide defines the development practices shared by projects maintained by
+Kopparstaden AB. Project-specific commands and requirements belong in the
+README or in a dedicated section of this document.
+
+## Prerequisites
+
+Before making changes:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+   [Code of Conduct](CODE_OF_CONDUCT.md).
+2. Install the runtimes and package managers declared by the project.
+3. Use supported runtime versions and commit package-manager lockfiles.
+4. Check the issue tracker for existing work and discuss substantial changes
+   with the maintainers before implementation.
+
+This template does not currently require a specific development environment
+manager. If a project adopts `mise` or another tool, commit its configuration
+and document the setup and update process here.
+
+## Set up the project
+
+Clone the repository and follow the installation instructions in the README.
+The setup documentation must describe:
+
+- required runtimes and supported versions,
+- dependency installation,
+- configuration needed for local development,
+- how to start the application or run an example,
+- any required external services.
+
+Keep machine-specific configuration outside version control. Provide safe
+example configuration when contributors need to create local files.
+
+## Configuration and secrets
+
+Never commit passwords, access tokens, private keys, production configuration
+or personal data.
+
+- Store local secrets in ignored files such as `.env`.
+- Commit only sanitized examples such as `.env.example`.
+- Use the repository platform or deployment environment for CI and production
+  secrets.
+- Revoke and rotate a secret immediately if it is exposed.
+- Report suspected exposure according to [SECURITY.md](SECURITY.md).
+
+The `.gitignore` file reduces accidental commits but does not replace secret
+scanning or review.
+
+## Make changes
+
+Create a focused branch from the default branch. Keep changes limited to one
+purpose and avoid unrelated refactoring.
+
+When changing behaviour:
+
+- add or update tests,
+- update user and API documentation,
+- update `CHANGELOG.md` when the change is notable,
+- consider compatibility, migration and security implications,
+- update `publiccode.yml` when release or project metadata changes.
+
+## Quality checks
+
+Before opening a pull request, run every check available for the project. This
+normally includes:
+
+- automated tests,
+- formatting and linting,
+- static or type analysis where applicable,
+- documentation validation,
+- dependency and vulnerability checks,
+- secret scanning,
+- build or packaging verification.
+
+Until these commands are standardised through `mise` and CI, each project must
+document the exact local commands in its README or in this guide. A pull request
+must not claim that checks passed unless they were actually run.
+
+## Dependencies
+
+Use the project's package manager for dependency changes and commit its
+manifest and lockfile together.
+
+- Prefer maintained dependencies with compatible licences.
+- Avoid adding a dependency when the platform or standard library is enough.
+- Review security, maintenance activity and licence compatibility before adding
+  a direct dependency.
+- Let Renovate manage routine version updates after the repository has been
+  added to the organisation's Renovate configuration.
+
+## Commits
+
+Commits must follow [Conventional Commits](https://www.conventionalcommits.org/).
+Write focused commits using the imperative mood, for example:
+
+```text
+fix: handle missing configuration
+```
+
+Contributors must certify that they have the right to submit their work by
+adding a Developer Certificate of Origin sign-off:
+
+```console
+git commit --signoff -m "fix: handle missing configuration"
+```
+
+Sign commits cryptographically when required by the repository's branch and
+release policy.
+
+## Pull requests
+
+Before requesting review:
+
+1. Rebase or update the branch against the current default branch.
+2. Complete the pull request template.
+3. Describe the motivation, behaviour change and verification performed.
+4. Link related issues and document breaking changes or migration steps.
+5. Ensure that no generated output, credentials or unrelated files are
+   included.
+
+At least one authorised reviewer should approve a change before it is merged.
+Changes affecting protected or sensitive areas may require review from the
+owners defined in `CODEOWNERS`.
+
+## Releases
+
+Maintainers are responsible for releases. Releases should:
+
+- use semantic versioning when it fits the project,
+- include release notes and an updated changelog,
+- use tags that match the released version,
+- update `softwareVersion` and `releaseDate` in `publiccode.yml`,
+- publish source code and required notices under EUPL-1.2,
+- include an SBOM and signed artifacts when the project's automation supports
+  them.
+
+Release automation and mandatory checks will be documented here when the
+shared `mise` and workflow setup is introduced.

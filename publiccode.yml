@@ -1,38 +1,53 @@
-# Replace the example values in this file when creating a project from the template.
+# Projects created from this template must replace this metadata before release.
 # Specification: https://yml.publiccode.tools/
 publiccodeYmlVersion: "0.7.0"
 
-name: Project name
-url: https://example.com/organisation/project.git
-softwareType: standalone/web
+name: Open Source Project Template
+url: https://git.kopparstaden.se/kopparstaden/open-source-project-template.git
+softwareType: configurationFiles
 platforms:
   - web
 
 developmentStatus: development
 
 description:
-  sv:
-    shortDescription: Beskriv kort vilket problem programvaran löser
+  en:
+    shortDescription: Template for open source software projects at Kopparstaden AB
     longDescription: |-
-      Beskriv programvarans syfte, målgrupp och viktigaste användningsområden.
-      Förklara vilket problem som löses och hur andra organisationer kan använda
-      eller återanvända programvaran. Beskrivningen ska vara minst 150 tecken.
+      The template gives software projects maintained by Kopparstaden AB a
+      shared foundation for documentation, governance, security reporting,
+      licensing and contribution management. It is intended to be adapted
+      whenever a new project is created.
     features:
-      - Beskriv en central funktion
-      - Beskriv ytterligare en central funktion
+      - Shared governance and contribution documents
+      - EUPL-1.2 as the default software license
+      - Issue and pull request templates
+      - Base configuration for Renovate
+  sv:
+    shortDescription: Mall för öppna programvaruprojekt hos Kopparstaden AB
+    longDescription: |-
+      Mallen ger programvaruprojekt hos Kopparstaden AB en gemensam grund för
+      dokumentation, styrning, säkerhetsrapportering, licensiering och hantering
+      av bidrag. Den är avsedd att anpassas när ett nytt projekt skapas.
+    features:
+      - Gemensamma styr- och bidragsdokument
+      - EUPL-1.2 som standardlicens för programvara
+      - Mallar för issues och pull requests
+      - Grundkonfiguration för Renovate
 
 legal:
   license: EUPL-1.2
   mainCopyrightOwner: Kopparstaden AB
 
-
 maintenance:
   type: internal
   contacts:
-    # Replace with the person responsible for technical maintenance.
-    - name: Project maintainer
+    - name: Roland Nilsson
+      email: roland.nilsson@kopparstaden.se
+      affiliation: Kopparstaden AB
 
 localisation:
-  localisationReady: false
+  localisationReady: true
   availableLanguages:
+    - en
     - sv
