@@ -6,15 +6,25 @@ SPDX-License-Identifier: CC0-1.0
 
 # Project Title
 
-Project logo and badges goes here.
+Add the project logo here when one is available.
 
-Examples: All pointing to this project
-[![Version](https://img.shields.io/github/v/tag/diggsweden/open-source-project-template?style=for-the-badge&color=green&label=Version)](https://github.com/diggswedenn/open-source-project-template/tags])
-[![REUSE](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.reuse.software%2Fstatus%2Fgithub.com%2Fdiggsweden%2Fopen-source-project-template&query=status&style=for-the-badge&label=REUSE)](https://api.reuse.software/info/github.com/diggsweden/open-source-project-template)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/diggsweden/open-source-project-template/badge?style=for-the-badge)](https://scorecard.dev/viewer/?uri=github.com/diggsweden/open-source-project-template)
-![Standard for Public Code Commitment](https://img.shields.io/badge/Standard%20for%20Public%20Code%20Commitment-green?style=for-the-badge)
+<!-- markdownlint-disable MD013 -->
 
-Highly optional. Embed an image of the project logo and include links to relevant badges in the README.
+[![License: EUPL 1.2](https://img.shields.io/badge/license-EUPL--1.2-blue?style=for-the-badge)](https://spdx.org/licenses/EUPL-1.2.html)
+
+<!--
+Add only badges backed by services that are enabled for the project. Replace
+OWNER and REPOSITORY before enabling project-specific badges.
+
+Latest release:
+[![Latest release](https://img.shields.io/github/v/release/OWNER/REPOSITORY?style=for-the-badge)](https://github.com/OWNER/REPOSITORY/releases/latest)
+
+Add CI, REUSE and OpenSSF Scorecard badges when their corresponding workflows
+and services have been configured. Do not display compliance or commitment
+badges until the project meets and maintains their requirements.
+-->
+
+<!-- markdownlint-enable MD013 -->
 
 **Description**:  Put a meaningful, short, plain-language description of what the project is trying to accomplish and why it matters.
 Describe the problem(s) this project solves.
