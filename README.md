@@ -4,18 +4,11 @@ SPDX-FileCopyrightText: 2025 The Open Source Project Template Authors
 SPDX-License-Identifier: CC0-1.0
 -->
 
-<!--
-When creating a repository from this template:
-
-1. Replace the project title and summary.
-2. Document installation, requirements, quick start and usage.
-3. Update publiccode.yml with the project's URL, metadata and maintainer.
-4. Verify CODEOWNERS, SECURITY.md and repository access.
-5. Add only badges backed by services enabled for the project.
-6. Remove this checklist before the first public release.
--->
-
 # Open source project
+
+> **Creating a project from this template?** Complete
+> [`TEMPLATE_SETUP.md`](TEMPLATE_SETUP.md) before publishing the repository.
+> Remove the setup guide and this notice when project initialization is complete.
 
 This repository contains an open source project maintained by Kopparstaden AB.
 

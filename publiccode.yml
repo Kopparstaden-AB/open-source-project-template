@@ -1,6 +1,6 @@
 # Projects created from this template must replace this metadata before release.
 # Specification: https://yml.publiccode.tools/
-publiccodeYmlVersion: "0.7.0"
+publiccodeYmlVersion: "0.8.0"
 
 name: Open Source Project Template
 url: https://git.kopparstaden.se/kopparstaden/open-source-project-template.git
@@ -47,7 +47,6 @@ maintenance:
       affiliation: Kopparstaden AB
 
 localisation:
-  localisationReady: true
+  localisationReady: false
   availableLanguages:
     - en
-    - sv

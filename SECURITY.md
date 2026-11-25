@@ -9,41 +9,58 @@ SPDX-License-Identifier: CC0-1.0
 If you've found a security vulnerability, we appreciate you taking the time to
 report it privately. Please follow these guidelines to submit your report.
 
+## Supported versions
+
+Each project must document its supported versions before its first release.
+Unless a project states otherwise, only its latest supported release should be
+assumed to receive security fixes. Archived projects do not promise fixes, but
+reports are still assessed to understand risks to users.
+
 ## Reporting
 
-To report a security vulnerability, please provide the following information:
+Send vulnerability reports to <mailto:security@kopparstaden.se>. This functional
+mailbox follows the convention defined by
+[RFC 2142](https://www.rfc-editor.org/rfc/rfc2142).
 
-1. **PROJECT**
+Include the following information when available:
+
+1. **Affected project**
    - Include the full URL of the affected project repository.
    - Example: <https://git.example.org/organisation/project>
+   - Identify affected versions, components or configurations.
 
-2. **PUBLIC**
-   - Indicate whether this vulnerability has already been publicly discussed
-     or disclosed.
-   - If so, provide relevant links.
+2. **Public disclosure**
+   - State whether the vulnerability has already been discussed or disclosed
+     publicly and provide relevant links.
 
-3. **DESCRIPTION**
-   - Provide a detailed description of the security vulnerability.
-   - Include as much information as possible to help us understand and address
-     the issue.
+3. **Technical details**
+   - Describe the vulnerability, impact and realistic attack scenario.
+   - Provide minimal reproduction steps or a proof of concept when safe.
+   - Describe any known mitigation or workaround.
 
-Send this information, along with any additional relevant details, to
-<mailto:security@kopparstaden.se>. This functional mailbox follows the
-convention defined by [RFC 2142](https://www.rfc-editor.org/rfc/rfc2142).
+Do not include secrets, unnecessary personal data or production data in the
+initial report. Ask the security contact to arrange an appropriate transfer
+method when sensitive supporting material is necessary.
 
-## Confidentiality
+## What to expect
 
-We kindly ask you to keep the report confidential until a public announcement
-is made. Do not report unresolved vulnerabilities in a public issue.
+Reports are handled on a best-effort basis. The project team will acknowledge
+and triage reports as soon as practical, may request additional information, and
+will coordinate remediation and disclosure with the reporter when possible.
+Timelines depend on severity, complexity, affected users and release constraints.
+Material status changes should be communicated to the reporter.
 
-## Notes
+Credit is provided when requested and appropriate, unless the reporter prefers
+to remain anonymous.
 
-- Vulnerabilities will be handled on a best-effort basis.
-- You may request an advance copy of the patched release, but we cannot
-  guarantee early access before the public release.
-- You will be notified via email simultaneously with the public announcement.
-- We will respond within a few weeks to confirm whether your report has been
-  accepted or rejected.
+## Confidentiality and responsible testing
+
+Keep unresolved vulnerability details confidential until disclosure has been
+coordinated with the project. Do not report them in a public issue.
+
+Avoid privacy violations, service disruption, destructive testing and access to
+data that you do not own or have permission to use. Stop testing and report the
+issue if sensitive data is encountered.
 
 ## Machine-readable security contact
 

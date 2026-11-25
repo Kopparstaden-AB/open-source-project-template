@@ -16,7 +16,8 @@ Here's what you need to know:
 
 ## Ways to Contribute
 
-As a new contributor, you're in an excellent position to provide valuable feedback. Here are some ways you can help:
+As a new contributor, you're in an excellent position to provide valuable
+feedback. Here are some ways you can help:
 
 - Fix or report a bug.
 - Suggest enhancements to code, tests, and documentation.
@@ -37,28 +38,29 @@ If it does, add your information as a comment to the existing issue.
 
 ### Report a Bug
 
-Reporting bugs is a valuable way to contribute:
-
-1. Open an issue that summarizes the bug.
-2. Set the label to "bug".
+Reporting bugs is a valuable way to contribute.
+Use the Bug Report issue form; it applies the appropriate project label.
 
 ### Suggest a Feature
 
-To request a new feature:
-
-1. Open an issue summarizing the desired functionality and its use case.
-2. Set the label to "feature" or "enhancement".
+To request a new feature, use the Feature Suggestion issue form and describe
+the desired functionality and its use case.
+The form applies the appropriate project label.
 
 ## Contribute Code, Documentation, and More
 
 To contribute code, documentation, or other improvements:
 
 1. Discuss your plans beforehand to ensure alignment with project goals.
-2. Check the list of open issues. Assign yourself an existing issue or create a new one.
-3. Follow project conventions for tests, code style, documentation, and commit messages.
-4. Understand that contributions may be declined if they don't align with project guidelines or goals.
+2. Check the list of open issues. Assign yourself an existing issue or create a
+   new one.
+3. Follow project conventions for tests, code style, documentation, and commit
+   messages.
+4. Understand that contributions may be declined if they don't align with
+   project guidelines or goals.
 5. Familiarize yourself with the [Pull Request Lifecycle](#pull-request-lifecycle).
-6. Agree to the "inbound=outbound" norm: your contributions will be under the same license as the project.
+6. Agree to the "inbound=outbound" norm: your contributions will be under the
+   same licence as the project.
 7. [Sign your commits](#dco---signoff-and-signing-a-commit).
 
 ## Issues and Pull Request Feedback
@@ -87,11 +89,14 @@ We use the [Fork-and-Pull Model](https://docs.github.com/en/pull-requests/collab
 
 ### DCO - Signoff and Signing a Commit
 
-#### Signoff (DCO agree)
+#### Signoff (DCO agreement)
 
-***A Signoff assures the project that you have the right to contribute your content***
+By adding a `Signed-off-by` line, you certify that the contribution complies
+with the [Developer Certificate of Origin 1.1](https://developercertificate.org/).
+This covers the contribution's origin, your right to submit it and its
+distribution under the project's licence.
 
-Add a signoff to your commit using the `-s` or `--signoff` flag:
+Add the signoff using the `-s` or `--signoff` flag:
 
 ```console
 git commit --signoff -m 'fix: add fix for superbug x'
@@ -127,7 +132,8 @@ For development guidance, see the [DEVELOPMENT Guide](./DEVELOPMENT.md).
 - Use bullet points for clarity.
 - Be concise and link to external resources when needed.
 - Use British English (e.g., "colour" instead of "color").
-- Follow the [one-sentence-per-line](https://sembr.org/) principle in Markdown or AsciiDoc.
+- Follow the [one-sentence-per-line](https://sembr.org/) principle in Markdown
+  or AsciiDoc.
 
 English is the primary language, with translations on a best-effort basis.
 
@@ -139,7 +145,8 @@ We use or work towards the following standards and best practices:
   - Provides a target for standardized license compliance when automation is available.
 
 - [Conventional Commits format](https://www.conventionalcommits.org/en/v1.1.0/)
-  - Provides a clear and structured project history through standardized commit messages.
+  - Provides a clear and structured project history through standardized
+    commit messages.
 
 - [Keep-A-Changelog format](https://keepachangelog.com/en/1.1.0/)
   - Maintains a clear and user-friendly release history.
@@ -159,6 +166,7 @@ We use or work towards the following standards and best practices:
 - [Standard for Public Code](https://standard.publiccode.net/)
   - Guides improvements in public code quality and sustainability.
 
-Please familiarize yourself with these guidelines and help us maintain these standards in your contributions.
+Please familiarize yourself with these guidelines and help us maintain these
+standards in your contributions.
 
 ***Happy contributing!***
