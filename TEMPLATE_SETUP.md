@@ -62,6 +62,36 @@ is complete.
 - [ ] Plan publication of `/.well-known/security.txt` for every relevant public
       HTTPS origin; the repository example does not publish it automatically.
 
+## Repository labels
+
+The shared label taxonomy is defined in
+[`.github/labels.json`](.github/labels.json).
+
+For GitHub repositories, use the provided synchronization script
+with PowerShell 7 and an authenticated GitHub CLI.
+
+Preview the required changes:
+
+```powershell
+.\scripts\sync-labels.ps1 -Repository "OWNER/REPOSITORY"
+```
+
+Apply the changes after reviewing the output:
+
+```powershell
+.\scripts\sync-labels.ps1 -Repository "OWNER/REPOSITORY" -Apply
+```
+
+Run the script again without `-Apply` to verify that all
+managed labels are correctly configured.
+
+- [ ] Verify that all shared labels are present.
+- [ ] Confirm that issue templates reference existing labels.
+- [ ] Confirm that Renovate uses the shared label taxonomy.
+
+Repository-specific labels are permitted. The synchronization
+script does not delete existing labels.
+
 ## Gitea configuration
 
 - [ ] Create or copy all labels referenced by issue forms and Renovate.
