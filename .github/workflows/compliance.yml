@@ -215,6 +215,6 @@ jobs:
           go install github.com/google/yamlfmt/cmd/yamlfmt@v0.21.0
 
       - name: Validate YAML formatting
-        run: |
+        run: |-
           "$RUNNER_TEMP/yamlfmt-bin/yamlfmt" -version
           "$RUNNER_TEMP/yamlfmt-bin/yamlfmt" -lint .
