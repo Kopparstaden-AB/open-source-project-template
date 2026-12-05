@@ -65,6 +65,26 @@ documents the outcome and rationale, except for confidential details.
 A maintainer with a conflict of interest must disclose it and should not make the
 final decision alone.
 
+## Review and merge requirements
+
+All changes to the default branch must be submitted through a pull request.
+
+Every pull request must receive approval from at least two distinct,
+authorised reviewers other than the pull request author.
+
+All required status checks must pass before merging.
+Review conversations must be resolved and approvals must be renewed when
+changes invalidate previous reviews.
+
+These requirements apply equally to contributors, maintainers,
+administrators and automated contributions.
+
+Changes to security controls, workflows and repository governance must
+receive appropriate security-sensitive review.
+
+Repository protection rules must actively enforce the applicable review
+and verification requirements.
+
 ## Maintainer lifecycle
 
 New maintainers are appointed by the project owner based on demonstrated

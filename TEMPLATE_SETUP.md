@@ -24,7 +24,7 @@ is complete.
 - [ ] Update every project-specific field in `publiccode.yml`, including the
       name, repository URL, software type, platforms, development status,
       descriptions, features, owner, maintainer and available languages.
-- [ ] Set the Gitea repository description, website and topics.
+- [ ] Set the repository description, website and topics.
 - [ ] Confirm that English is the primary documentation language and document
       any maintained translations.
 
@@ -44,7 +44,8 @@ is complete.
 - [ ] Confirm the project maintainers and update `README.md` and
       `GOVERNANCE.md`.
 - [ ] Confirm the technical contact in `publiccode.yml`.
-- [ ] Replace `CODEOWNERS` when the project should not be owned by `@ronil`.
+- [ ] Verify that `CODEOWNERS` identifies the correct project maintainers
+      and that the listed users or teams have the required permissions.
 - [ ] Confirm who may approve changes, create releases and administer the
       repository.
 
@@ -62,15 +63,21 @@ is complete.
 - [ ] Plan publication of `/.well-known/security.txt` for every relevant public
       HTTPS origin; the repository example does not publish it automatically.
 
-## Gitea configuration
+## GitHub configuration
 
-- [ ] Create or copy all labels referenced by issue forms and Renovate.
-- [ ] Protect the default branch and disable force-push and branch deletion.
-- [ ] Require pull requests, appropriate approvals and CODEOWNERS review.
-- [ ] Restrict merge, release and administration permissions to the responsible
+- [ ] Create or verify all labels referenced by issue forms and Renovate.
+- [ ] Protect the default branch against direct pushes, force pushes
+      and deletion.
+- [ ] Require pull requests and at least two independent authorised approvals.
+- [ ] Require resolution of review conversations before merging.
+- [ ] Dismiss stale approvals when new changes are pushed.
+- [ ] Verify CODEOWNERS configuration and applicable review requirements.
+- [ ] Restrict merge, release and administration permissions to authorised
       people or teams.
-- [ ] Enable Renovate through the repository's `renovate.json`.
-- [ ] Require relevant status checks when project workflows are available.
+- [ ] Enable Renovate and verify access to the shared configuration.
+- [ ] Configure the applicable CI checks as required status checks.
+- [ ] Verify that repository rules are actively enforced.
+- [ ] Verify that scheduled security scanning is enabled.
 
 ## Final review
 
