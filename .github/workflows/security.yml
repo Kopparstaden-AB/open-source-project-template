@@ -11,13 +11,17 @@ on:
   pull_request:
     branches:
       - main
+
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+      timezone: "Europe/Stockholm"
 
 permissions:
   contents: read
 
 concurrency:
-  group: security-${{ github.ref }}
+  group: security-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
