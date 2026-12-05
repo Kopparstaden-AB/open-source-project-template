@@ -57,3 +57,107 @@ jobs:
         run: |
           "$RUNNER_TEMP/publiccode-bin/publiccode-parser" --version
           "$RUNNER_TEMP/publiccode-bin/publiccode-parser" --no-network publiccode.yml
+
+  dco:
+    name: Validate DCO
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate commit sign-offs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          def git(*args, input_text=None):
+              return subprocess.run(
+                  ["git", *args],
+                  input=input_text,
+                  capture_output=True,
+                  text=True,
+                  encoding="utf-8",
+                  check=True,
+              ).stdout
+
+          base = os.environ["BASE_SHA"]
+          head = os.environ["HEAD_SHA"]
+
+          commits = git(
+              "rev-list",
+              "--no-merges",
+              f"{base}..{head}",
+          ).splitlines()
+
+          failures = []
+
+          print(f"Checking {len(commits)} commits")
+
+          for commit in commits:
+              author_email = git(
+                  "show", "-s", "--format=%ae", commit
+              ).strip().casefold()
+
+              message = git(
+                  "show", "-s", "--format=%B", commit
+              )
+
+              trailers = git(
+                  "interpret-trailers",
+                  "--parse",
+                  "--no-divider",
+                  input_text=message,
+              )
+
+              signoffs = []
+
+              for trailer in trailers.splitlines():
+                  key, separator, value = trailer.partition(":")
+
+                  if not separator:
+                      continue
+
+                  if key.strip().casefold() != "signed-off-by":
+                      continue
+
+                  match = re.fullmatch(
+                      r".+?\s+<([^<>\s]+)>",
+                      value.strip(),
+                  )
+
+                  if match:
+                      signoffs.append(
+                          match.group(1).casefold()
+                      )
+
+              if author_email in signoffs:
+                  print(f"PASS: {commit[:12]}")
+              else:
+                  print(
+                      f"FAIL: {commit[:12]} "
+                      "Missing or mismatched Signed-off-by"
+                  )
+                  failures.append(commit)
+
+          print()
+          print(f"Commits checked: {len(commits)}")
+          print(f"Passed: {len(commits) - len(failures)}")
+          print(f"Failed: {len(failures)}")
+
+          if failures:
+              sys.exit(1)
+
+          print("DCO validation: PASS")
+          PY
