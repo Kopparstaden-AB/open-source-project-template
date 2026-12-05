@@ -132,3 +132,26 @@ jobs:
             --ignorefile /dev/null \
             --exit-code 1 \
             /workspace
+
+  actionlint:
+    name: Validate GitHub Actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Actionlint
+        env:
+          GOTOOLCHAIN: auto
+          GOBIN: ${{ runner.temp }}/actionlint-bin
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Validate GitHub Actions workflows
+        run: |-
+          "$RUNNER_TEMP/actionlint-bin/actionlint" -version
+          "$RUNNER_TEMP/actionlint-bin/actionlint" -color
