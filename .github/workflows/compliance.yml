@@ -34,3 +34,26 @@ jobs:
 
       - name: Validate licensing
         run: pipx run --spec "reuse[charset-normalizer]==6.3.0" reuse lint
+
+  publiccode:
+    name: Validate Publiccode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install publiccode parser
+        env:
+          GOTOOLCHAIN: auto
+          GOBIN: ${{ runner.temp }}/publiccode-bin
+        run: |
+          go install github.com/publiccodeyml/libpubliccode/v5/publiccode-parser@v5.5.1
+
+      - name: Validate publiccode metadata
+        run: |
+          "$RUNNER_TEMP/publiccode-bin/publiccode-parser" --version
+          "$RUNNER_TEMP/publiccode-bin/publiccode-parser" --no-network publiccode.yml
