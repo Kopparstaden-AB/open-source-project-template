@@ -1,0 +1,17 @@
+[
+  {"name":"Kind/Bug","color":"D73A4A","description":"Defects and unexpected behavior"},
+  {"name":"Kind/Feature","color":"1D76DB","description":"New functionality or enhancements"},
+  {"name":"Kind/Dependencies","color":"1D76DB","description":"Dependency updates"},
+  {"name":"Kind/Security","color":"B60205","description":"Security-related changes and fixes"},
+  {"name":"Dependency/Major","color":"FBCA04","description":"Major version update"},
+  {"name":"Dependency/Non-major","color":"FBCA04","description":"Minor or patch version update"},
+  {"name":"Dependency/Digest","color":"FBCA04","description":"Digest update or pinning"},
+  {"name":"Dependency/Lockfile","color":"FBCA04","description":"Lock file maintenance"},
+  {"name":"Dependency/Pin","color":"FBCA04","description":"Dependency version pinning"},
+  {"name":"Ecosystem/npm","color":"7057FF","description":"npm dependencies"},
+  {"name":"Ecosystem/Go","color":"7057FF","description":"Go dependencies"},
+  {"name":"Ecosystem/Container","color":"7057FF","description":"Container image dependencies"},
+  {"name":"Ecosystem/Workflow","color":"7057FF","description":"Workflow dependencies"},
+  {"name":"Ecosystem/Python","color":"7057FF","description":"Python dependencies"},
+  {"name":"Question","color":"D876E3","description":"Questions and requests for clarification"}
+]

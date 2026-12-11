@@ -15,3 +15,9 @@ path = [".github/pull_request_template.md", "renovate.json"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2025 The Open Source Project Template Authors"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = [".github/labels.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Kopparstaden AB"
+SPDX-License-Identifier = "EUPL-1.2"
