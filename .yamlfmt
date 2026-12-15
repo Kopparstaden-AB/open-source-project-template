@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Kopparstaden AB
+# SPDX-License-Identifier: EUPL-1.2
+
+line_ending: lf
+gitignore_excludes: true
+formatter:
+  type: basic
+  indent: 2
+  retain_line_breaks_single: true
+  trim_trailing_whitespace: true
+  eof_newline: true

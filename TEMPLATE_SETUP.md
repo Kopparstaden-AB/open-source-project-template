@@ -53,7 +53,6 @@ is complete.
 
 - [ ] Confirm that `security@kopparstaden.se` is the correct private reporting
       route for the project.
-
 - [ ] Review `SECURITY.md` for project-specific scope and supported versions.
 - [ ] Do not replace generic example URLs with internal or production URLs
       unless they are real public policy endpoints.

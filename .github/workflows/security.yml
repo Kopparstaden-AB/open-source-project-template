@@ -1,0 +1,181 @@
+# SPDX-FileCopyrightText: 2026 Kopparstaden AB
+#
+# SPDX-License-Identifier: EUPL-1.2
+
+name: Security
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+      timezone: "Europe/Stockholm"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    name: Secret scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan Git history
+        run: |
+          docker run --rm \
+            --network none \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --log-opts="--all" --redact=100 --exit-code 1 /workspace
+
+      - name: Scan current files
+        run: |-
+          docker run --rm \
+            --network none \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            dir --redact=100 --exit-code 1 /workspace
+
+  trivy-vulnerabilities:
+    name: Vulnerability scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Report all vulnerabilities
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \
+            --volume "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" \
+            "$TRIVY_IMAGE" \
+            fs \
+            --scanners vuln \
+            --include-dev-deps \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --ignorefile /dev/null \
+            --exit-code 0 \
+            /workspace
+
+      - name: Enforce vulnerability policy
+        run: |-
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \
+            --volume "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" \
+            "$TRIVY_IMAGE" \
+            fs \
+            --scanners vuln \
+            --include-dev-deps \
+            --skip-db-update \
+            --severity HIGH,CRITICAL \
+            --ignorefile /dev/null \
+            --exit-code 1 \
+            /workspace
+
+  trivy-misconfigurations:
+    name: Misconfiguration scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Report all misconfigurations
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \
+            --volume "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" \
+            "$TRIVY_IMAGE" \
+            fs \
+            --scanners misconfig \
+            --severity UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL \
+            --ignorefile /dev/null \
+            --exit-code 0 \
+            /workspace
+
+      - name: Enforce misconfiguration policy
+        run: |-
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace:ro" \
+            --volume "$RUNNER_TEMP/trivy-cache:/root/.cache/trivy" \
+            "$TRIVY_IMAGE" \
+            fs \
+            --scanners misconfig \
+            --skip-check-update \
+            --severity HIGH,CRITICAL \
+            --ignorefile /dev/null \
+            --exit-code 1 \
+            /workspace
+
+  actionlint:
+    name: Validate GitHub Actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Actionlint
+        env:
+          GOTOOLCHAIN: auto
+          GOBIN: ${{ runner.temp }}/actionlint-bin
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+      - name: Validate GitHub Actions workflows
+        run: |-
+          "$RUNNER_TEMP/actionlint-bin/actionlint" -version
+          "$RUNNER_TEMP/actionlint-bin/actionlint" -color
+
+  zizmor:
+    name: Audit GitHub Actions security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Audit workflow security
+        run: |-
+          pipx run --spec "zizmor==1.32.0" zizmor \
+            --offline \
+            --persona=regular \
+            --no-config \
+            --format=github \
+            .

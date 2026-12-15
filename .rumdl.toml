@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Kopparstaden AB
+# SPDX-License-Identifier: EUPL-1.2
+
+[global]
+line-length = 100
+respect-gitignore = true
+flavor = "gfm"
+
+[MD013]
+code-blocks = false
+tables = false

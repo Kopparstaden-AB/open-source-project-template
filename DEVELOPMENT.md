@@ -123,9 +123,15 @@ normally includes:
 - secret scanning,
 - build or packaging verification.
 
-Until these commands are standardised through `mise` and CI, each project must
-document the exact local commands in its README or in this guide. A pull request
-must not claim that checks passed unless they were actually run.
+The shared quality, compliance and security checks are described in
+[Baseline CI](docs/baseline-ci.md).
+
+Contributors may use their preferred development environment and tool manager.
+
+Each project must document its additional local verification commands in its
+README or in this guide.
+
+A pull request must not claim that checks passed unless they were actually run.
 
 ## Dependencies
 
@@ -192,5 +198,8 @@ Maintainers are responsible for releases. Releases should:
 - include an SBOM and signed artifacts when the project's automation supports
   them.
 
-Release automation and mandatory checks will be documented here when the
-shared `mise` and workflow setup is introduced.
+The shared baseline checks are documented in
+[Baseline CI](docs/baseline-ci.md).
+
+Project-specific release automation and additional release requirements must
+be documented separately.
