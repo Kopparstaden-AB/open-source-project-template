@@ -3,7 +3,7 @@
 publiccodeYmlVersion: "0.8.0"
 
 name: Open Source Project Template
-url: https://git.kopparstaden.se/kopparstaden/open-source-project-template.git
+url: https://github.com/Kopparstaden-AB/open-source-project-template.git
 softwareType: configurationFiles
 platforms:
   - web

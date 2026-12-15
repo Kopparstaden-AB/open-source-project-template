@@ -169,9 +169,16 @@ Before requesting review:
 5. Ensure that no generated output, credentials or unrelated files are
    included.
 
-At least one authorised reviewer should approve a change before it is merged.
-Changes affecting protected or sensitive areas may require review from the
-owners defined in `CODEOWNERS`.
+At least two independent authorised reviewers must approve a pull request
+before it is merged.
+
+Changes affecting protected or sensitive areas must also satisfy the
+applicable CODEOWNERS review requirements.
+
+All required status checks must pass before merging.
+
+See [GOVERNANCE.md](GOVERNANCE.md) for the applicable review and merge
+requirements.
 
 ## Releases
 

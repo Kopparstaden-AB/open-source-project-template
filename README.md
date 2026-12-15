@@ -18,7 +18,7 @@ This repository contains an open source project maintained by Kopparstaden AB.
 
 <!--
 Add release, CI, REUSE and security badges only after their corresponding
-workflows and services have been configured for git.kopparstaden.se. Do not
+workflows and services have been configured for the repository. Do not
 display compliance or commitment badges until the project meets and maintains
 their requirements.
 -->
